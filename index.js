@@ -6,19 +6,13 @@ app.get('/', (req, res) => {
   res.send('Hello World!')
 })
 
-app.get('/findSum', (req, res) => {
-  const a = Number(req.query.a);
-  const b = Number(req.query.b);
-
-  if (isNaN(a) || isNaN(b)) {
-    return res.status(400).send('Please provide valid numbers');
-  }
-
-  const sum = a + b;
-  res.send(`Sum is ${sum}`);
+app.get('/findsum', (req, res) => {
+  let n1 = parseInt(req.query.n1);
+  let n2 = parseInt(req.query.n2);
+  res.send('sum ' + (n1 + n2));
 });
 
-
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
-})
+  console.log(`Example app listening on port ${port}`);
+});
+
